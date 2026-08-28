@@ -13,7 +13,7 @@ public sealed class ProximityChatPlugin : Plugin<ProximityChatConfig>
     private static ProximityChatPlugin _instance = null!;
 
     /// <summary>Configuration for the plugin.</summary>
-    public static ProximityChatConfig Cfg => _instance.Config!;
+    public static ProximityChatConfig Cfg => _instance.Config;
 
     /// <inheritdoc/>
     public override string Name => "SCP Proximity Chat";
@@ -41,7 +41,7 @@ public sealed class ProximityChatPlugin : Plugin<ProximityChatConfig>
         _instance = this;
         ProximityChatEvents.Toggled += OnToggled;
         CustomHandlersManager.RegisterEventsHandler(_eventHandlers);
-        var allowedRoles = Config!.AllowedRoles;
+        var allowedRoles = Config.AllowedRoles;
         if (allowedRoles == null)
             ProximityChatState.Conditions.Add(player => player.RoleBase is FpcStandardScp and not Scp3114Role);
         else
@@ -57,7 +57,7 @@ public sealed class ProximityChatPlugin : Plugin<ProximityChatConfig>
 
     private void OnToggled(Player player, bool enabled)
     {
-        if (Config!.ShowToggledHint)
+        if (Config.ShowToggledHint)
             player.SendHint(enabled ? Config.Enabled : Config.Disabled);
     }
 

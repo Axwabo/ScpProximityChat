@@ -1,4 +1,5 @@
 ﻿using SecretLabNAudio.Core.Pools;
+using Logger = LabApi.Features.Console.Logger;
 
 namespace ScpProximityChat.Core;
 
@@ -26,14 +27,18 @@ public static class ProximityChatState
     /// <seealso cref="ToggleProximityChat"/>
     public static bool EnableProximityChat(this Player player)
     {
+        Logger.Debug(Sus(player)?.ToString() ?? "NULL PLAYER!!!1!1!1!1!");
         if (player.IsProximityChatEnabled() || player.IsDestroyed)
             return false;
         var config = ProximityChatPlugin.Cfg;
+        Logger.Debug($"config: {config}");
         var toy = SpeakerToyPool.Rent(SpeakerToyPool.NextAvailableId, config.AudioSettings, player.GameObject!.transform);
         ProximityChatEvents.Personalize(player, toy);
         ActiveSpeakers.Add(player, toy);
         return true;
     }
+
+    private static object? Sus(object? mogus) => mogus;
 
     /// <summary>Disables Proximity Chat for the player.</summary>
     /// <param name="player">The player to disable Proximity Chat for.</param>
