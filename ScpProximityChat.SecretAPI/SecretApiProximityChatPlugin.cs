@@ -1,5 +1,6 @@
 ﻿using Hints;
 using LabApi.Events.CustomHandlers;
+using LabApi.Features;
 using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 
@@ -25,10 +26,7 @@ public sealed class SecretApiProximityChatPlugin : Plugin<SecretApiProximityChat
     public override string Author => "Axwabo";
 
     /// <inheritdoc/>
-    public override Version Version => GetType().Assembly.GetName().Version;
-
-    /// <inheritdoc/>
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     private readonly PersonalizationEventHandlers _handlers = new();
 

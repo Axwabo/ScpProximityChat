@@ -1,4 +1,5 @@
 ﻿using LabApi.Events.CustomHandlers;
+using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Plugins.Enums;
 using PlayerRoles.PlayableScps;
@@ -25,10 +26,7 @@ public sealed class ProximityChatPlugin : Plugin<ProximityChatConfig>
     public override string Author => "Axwabo";
 
     /// <inheritdoc/>
-    public override Version Version => GetType().Assembly.GetName().Version;
-
-    /// <inheritdoc/>
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     /// <inheritdoc/>
     public override LoadPriority Priority => LoadPriority.High;
