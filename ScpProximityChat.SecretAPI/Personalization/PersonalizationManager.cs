@@ -1,5 +1,4 @@
-﻿using Mirror;
-using SecretLabNAudio.Core;
+﻿using SecretLabNAudio.Core;
 
 namespace ScpProximityChat.SecretAPI.Personalization;
 
@@ -83,8 +82,8 @@ public static class PersonalizationManager
             return;
         PersonalizationInstances[source.UserId] = personalization;
         foreach (var target in Player.ReadyList)
-            if (target != source)
-                personalization.OverrideVolume(target, VolumeHelpers.Personalized(target, source.UserId));
+            // if (target != source)
+            personalization.OverrideVolume(target, VolumeHelpers.Personalized(target, source.UserId));
     }
 
     /// <summary>

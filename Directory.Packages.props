@@ -6,8 +6,8 @@
 
     <ItemGroup>
         <PackageVersion Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" />
-        <PackageVersion Include="SecretAPI" Version="3.1.1" />
-        <PackageVersion Include="SecretLabNAudio.Core" Version="2.0.0" />
+        <PackageVersion Include="SecretAPI" Version="4.0.0-beta.2" />
+        <PackageVersion Include="SecretLabNAudio.Core" Version="2.2.0-beta.3" />
     </ItemGroup>
 
 </Project>

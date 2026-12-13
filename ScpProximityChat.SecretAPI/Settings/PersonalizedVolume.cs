@@ -20,8 +20,8 @@ internal sealed class PersonalizedVolume : VolumeSettingBase
 
     protected override bool CanView(Player player)
     {
-        if (player.UserId == UserId)
-            return false;
+        /*if (player.UserId == UserId)
+            return false;*/
         _visibility ??= GetPlayerSetting<PersonalizationVisibility>(SettingsRegistry.PersonalizationVisibility.Id, player);
         return _visibility?.Visible ?? false;
     }
